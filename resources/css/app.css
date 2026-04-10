@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-900 antialiased;
+        background-image: radial-gradient(circle at top left, rgba(248, 113, 113, 0.14), transparent 28%),
+            radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.14), transparent 28%);
+    }
+}
+
+@layer components {
+    .app-shell {
+        @apply min-h-screen;
+    }
+
+    .site-header {
+        @apply w-full border-b border-slate-200/80 bg-white/90 backdrop-blur dark:border-slate-700/80 dark:bg-slate-950/90;
+    }
+
+    .site-card {
+        @apply rounded-[32px] border border-slate-200 bg-white/95 p-8 shadow-2xl shadow-slate-200/50 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95 dark:shadow-none;
+    }
+
+    .site-card-compact {
+        @apply rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-sm dark:border-slate-700 dark:bg-slate-950;
+    }
+
+    .form-input {
+        @apply mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition duration-150 focus:border-red-400 focus:ring-2 focus:ring-red-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-orange-400 dark:focus:ring-orange-200;
+    }
+
+    .btn-primary {
+        @apply inline-flex w-full items-center justify-center rounded-3xl bg-gradient-to-r from-red-500 to-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-red-300/30 transition hover:opacity-95;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-slate-400 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center rounded-full border border-red-500 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-500 hover:text-white dark:text-red-200 dark:hover:bg-red-500;
+    }
+
+    .panel-label {
+        @apply text-sm font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400;
+    }
+
+    .panel-title {
+        @apply text-3xl font-semibold tracking-tight text-slate-900 dark:text-white;
+    }
+
+    .panel-text {
+        @apply text-sm text-slate-600 dark:text-slate-400;
+    }
+
+    .info-card {
+        @apply rounded-3xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950;
+    }
+
+    .alert-error {
+        @apply rounded-3xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-700/40 dark:bg-red-900/20 dark:text-red-200;
+    }
+
+    .alert-success {
+        @apply rounded-3xl border border-emerald-300/70 bg-emerald-50/80 p-4 text-sm text-emerald-900 shadow-sm dark:bg-emerald-900/10 dark:text-emerald-200;
+    }
+}
